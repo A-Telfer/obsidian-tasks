@@ -1660,6 +1660,13 @@ describe('identicalTo', () => {
         expect(lhs).not.toBeIdenticalTo(new TaskBuilder().priority(Priority.None));
     });
 
+    it('should check effort', () => {
+        const lhs = new TaskBuilder().effort('medium');
+        expect(lhs).toBeIdenticalTo(new TaskBuilder().effort('medium'));
+        expect(lhs).not.toBeIdenticalTo(new TaskBuilder().effort(''));
+        expect(lhs).not.toBeIdenticalTo(new TaskBuilder().effort('high'));
+    });
+
     it('should check createdDate', () => {
         const lhs = new TaskBuilder().createdDate('2012-12-27');
         expect(lhs).toBeIdenticalTo(new TaskBuilder().createdDate('2012-12-27'));

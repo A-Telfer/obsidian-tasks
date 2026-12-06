@@ -45,6 +45,7 @@ export class TaskBuilder {
     private _precedingHeader: string | null = null;
     private _tags: string[] = [];
     private _priority: Priority = Priority.None;
+    private _effort: string = '';
 
     private _createdDate: Moment | null = null;
     private _startDate: Moment | null = null;
@@ -95,6 +96,7 @@ export class TaskBuilder {
             indentation: this._indentation,
             listMarker: this._listMarker,
             priority: this._priority,
+            effort: this._effort,
             createdDate: this._createdDate,
             startDate: this._startDate,
             scheduledDate: this._scheduledDate,
@@ -127,6 +129,7 @@ export class TaskBuilder {
             .description('Do exercises')
             .tags(['#todo', '#health'])
             .priority(Priority.Medium)
+            .effort('high')
             .createdDate('2023-07-01')
             .startDate('2023-07-02')
             .scheduledDate('2023-07-03')
@@ -264,6 +267,11 @@ export class TaskBuilder {
 
     public priority(priority: Priority): this {
         this._priority = priority;
+        return this;
+    }
+
+    public effort(effort: string): this {
+        this._effort = effort;
         return this;
     }
 

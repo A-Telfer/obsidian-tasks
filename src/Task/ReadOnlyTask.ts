@@ -88,6 +88,10 @@ export interface ReadOnlyTask {
     // Priority
     readonly priority: Priority;
 
+    // Effort
+    /** The task's effort estimate (`high`, `medium` or `low`), or an empty string if none. */
+    readonly effort: string;
+
     // Recurrence and completion behaviour
     /** The task's recurrence rule as text, or an empty string if there is no valid rule. */
     readonly recurrenceRule: string;
@@ -147,6 +151,8 @@ export function taskToReadOnlyTask(task: Task): ReadOnlyTask {
         scheduledDateIsInferred: task.scheduledDateIsInferred,
 
         priority: task.priority,
+
+        effort: task.effort,
 
         recurrenceRule: task.recurrenceRule,
         onCompletion: task.onCompletion,

@@ -6,19 +6,20 @@ describe('TaskLayoutOptions', () => {
         expect(options).not.toBeNull();
 
         expect(options.shownComponents.join('\n')).toMatchInlineSnapshot(`
-            "description
-            id
-            dependsOn
-            priority
-            recurrenceRule
-            onCompletion
-            createdDate
-            startDate
-            scheduledDate
-            dueDate
-            cancelledDate
-            doneDate
-            blockLink"
+          "description
+          id
+          dependsOn
+          priority
+          effort
+          recurrenceRule
+          onCompletion
+          createdDate
+          startDate
+          scheduledDate
+          dueDate
+          cancelledDate
+          doneDate
+          blockLink"
         `);
 
         expect(options.areTagsShown()).toEqual(true);
@@ -62,36 +63,38 @@ describe('TaskLayoutOptions', () => {
     it('should provide a list of shown components', () => {
         const options = new TaskLayoutOptions();
         expect(options.shownComponents.join('\n')).toMatchInlineSnapshot(`
-            "description
-            id
-            dependsOn
-            priority
-            recurrenceRule
-            onCompletion
-            createdDate
-            startDate
-            scheduledDate
-            dueDate
-            cancelledDate
-            doneDate
-            blockLink"
+          "description
+          id
+          dependsOn
+          priority
+          effort
+          recurrenceRule
+          onCompletion
+          createdDate
+          startDate
+          scheduledDate
+          dueDate
+          cancelledDate
+          doneDate
+          blockLink"
         `);
 
         options.setVisibility(TaskLayoutComponent.DueDate, false);
         options.setVisibility(TaskLayoutComponent.BlockLink, false);
 
         expect(options.shownComponents.join('\n')).toMatchInlineSnapshot(`
-            "description
-            id
-            dependsOn
-            priority
-            recurrenceRule
-            onCompletion
-            createdDate
-            startDate
-            scheduledDate
-            cancelledDate
-            doneDate"
+          "description
+          id
+          dependsOn
+          priority
+          effort
+          recurrenceRule
+          onCompletion
+          createdDate
+          startDate
+          scheduledDate
+          cancelledDate
+          doneDate"
         `);
     });
 
@@ -137,17 +140,18 @@ describe('TaskLayoutOptions', () => {
         const options = new TaskLayoutOptions();
 
         expect(options.toggleableComponents.join('\n')).toMatchInlineSnapshot(`
-            "id
-            dependsOn
-            priority
-            recurrenceRule
-            onCompletion
-            createdDate
-            startDate
-            scheduledDate
-            dueDate
-            cancelledDate
-            doneDate"
+          "id
+          dependsOn
+          priority
+          effort
+          recurrenceRule
+          onCompletion
+          createdDate
+          startDate
+          scheduledDate
+          dueDate
+          cancelledDate
+          doneDate"
         `);
     });
 });

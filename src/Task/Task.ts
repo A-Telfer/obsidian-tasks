@@ -48,6 +48,8 @@ export class Task extends ListItem {
 
     public readonly priority: Priority;
 
+    public readonly effort: string;
+
     private readonly _createdDate: Moment | null;
     private readonly _startDate: Moment | null;
     private readonly _scheduledDate: Moment | null;
@@ -87,6 +89,7 @@ export class Task extends ListItem {
         indentation: string;
         listMarker: string;
         priority: Priority;
+        effort: string;
         createdDate?: moment.Moment | null;
         startDate?: moment.Moment | null;
         scheduledDate?: moment.Moment | null;
@@ -111,6 +114,7 @@ export class Task extends ListItem {
             indentation,
             listMarker,
             priority,
+            effort,
             createdDate,
             startDate,
             scheduledDate,
@@ -142,6 +146,8 @@ export class Task extends ListItem {
         this.tags = tags;
 
         this.priority = priority;
+
+        this.effort = effort;
 
         this._createdDate = this.resolveDate(createdDate, args._createdDate);
         this._startDate = this.resolveDate(startDate, args._startDate);
@@ -846,6 +852,7 @@ export class Task extends ListItem {
         //       happens more often than is ideal.
         let args: Array<keyof Task> = [
             'priority',
+            'effort',
             'blockLink',
             'scheduledDateIsInferred',
             'id',

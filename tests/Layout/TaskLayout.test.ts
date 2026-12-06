@@ -28,22 +28,23 @@ describe('TaskLayout tests', () => {
 
         const hiddenClasses = [...taskLayout.generateHiddenClasses(), ...queryLayout.getHiddenClasses()];
         expect(hiddenClasses.join('\n')).toMatchInlineSnapshot(`
-            "tasks-layout-hide-id
-            tasks-layout-hide-dependsOn
-            tasks-layout-hide-priority
-            tasks-layout-hide-recurrenceRule
-            tasks-layout-hide-onCompletion
-            tasks-layout-hide-createdDate
-            tasks-layout-hide-startDate
-            tasks-layout-hide-scheduledDate
-            tasks-layout-hide-dueDate
-            tasks-layout-hide-cancelledDate
-            tasks-layout-hide-doneDate
-            tasks-layout-hide-tags
-            tasks-layout-hide-backlinks
-            tasks-layout-hide-edit-button
-            tasks-layout-hide-postpone-button
-            tasks-layout-short-mode"
+          "tasks-layout-hide-id
+          tasks-layout-hide-dependsOn
+          tasks-layout-hide-priority
+          tasks-layout-hide-effort
+          tasks-layout-hide-recurrenceRule
+          tasks-layout-hide-onCompletion
+          tasks-layout-hide-createdDate
+          tasks-layout-hide-startDate
+          tasks-layout-hide-scheduledDate
+          tasks-layout-hide-dueDate
+          tasks-layout-hide-cancelledDate
+          tasks-layout-hide-doneDate
+          tasks-layout-hide-tags
+          tasks-layout-hide-backlinks
+          tasks-layout-hide-edit-button
+          tasks-layout-hide-postpone-button
+          tasks-layout-short-mode"
         `);
     });
 });

@@ -62,6 +62,7 @@ describe('TaskSerializer Example', () => {
                 tags: Task.extractHashtags(description),
                 dueDate,
                 priority,
+                effort: '',
                 startDate: null,
                 createdDate: null,
                 scheduledDate: null,

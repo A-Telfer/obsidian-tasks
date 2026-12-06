@@ -50,6 +50,23 @@ describe('DataviewTaskSerializer', () => {
             });
         });
 
+        it('should parse and serialize effort', () => {
+            const taskDetails = deserialize('Wobble [effort:: medium] [due:: 2025-10-05]');
+            expect(taskDetails).toMatchTaskDetails({
+                description: 'Wobble',
+                effort: 'medium',
+                dueDate: moment('2025-10-05', 'YYYY-MM-DD'),
+            });
+            expect(serialize(new TaskBuilder().description('Wobble').effort('low').build())).toEqual(
+                'Wobble  [effort:: low]',
+            );
+        });
+
+        it('should ignore effort values other than high, medium or low', () => {
+            const taskDetails = deserialize('Wobble [effort:: 30m]');
+            expect(taskDetails).toMatchTaskDetails({ description: 'Wobble [effort:: 30m]' });
+        });
+
         describe('should parse onCompletion', () => {
             it('should parse delete action', () => {
                 const onCompletion = '[onCompletion:: delete]';
@@ -351,7 +368,7 @@ describe('DataviewTaskSerializer', () => {
             const task = TaskBuilder.createFullyPopulatedTask();
             const serialized = serialize(task);
             expect(serialized).toMatchInlineSnapshot(
-                '"Do exercises #todo #health  [id:: abcdef]  [dependsOn:: 123456,abc123]  [priority:: medium]  [repeat:: every day when done]  [onCompletion:: delete]  [created:: 2023-07-01]  [start:: 2023-07-02]  [scheduled:: 2023-07-03]  [due:: 2023-07-04]  [cancelled:: 2023-07-06]  [completion:: 2023-07-05] ^dcf64c"',
+                '"Do exercises #todo #health  [id:: abcdef]  [dependsOn:: 123456,abc123]  [priority:: medium]  [effort:: high]  [repeat:: every day when done]  [onCompletion:: delete]  [created:: 2023-07-01]  [start:: 2023-07-02]  [scheduled:: 2023-07-03]  [due:: 2023-07-04]  [cancelled:: 2023-07-06]  [completion:: 2023-07-05] ^dcf64c"',
             );
         });
     });

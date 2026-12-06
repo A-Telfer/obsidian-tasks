@@ -22,6 +22,7 @@ export interface DefaultTaskSerializerSymbols {
         Lowest: string;
         None: string;
     };
+    readonly effortSymbol: string;
     readonly startDateSymbol: string;
     readonly createdDateSymbol: string;
     readonly scheduledDateSymbol: string;
@@ -34,6 +35,7 @@ export interface DefaultTaskSerializerSymbols {
     readonly dependsOnSymbol: string;
     readonly TaskFormatRegularExpressions: {
         priorityRegex: RegExp;
+        effortRegex: RegExp;
         startDateRegex: RegExp;
         createdDateRegex: RegExp;
         scheduledDateRegex: RegExp;
@@ -91,6 +93,7 @@ export const DEFAULT_SYMBOLS: DefaultTaskSerializerSymbols = {
         Lowest: '⏬',
         None: '',
     },
+    effortSymbol: '💪',
     startDateSymbol: '🛫',
     createdDateSymbol: '➕',
     scheduledDateSymbol: '⏳',
@@ -103,6 +106,7 @@ export const DEFAULT_SYMBOLS: DefaultTaskSerializerSymbols = {
     idSymbol: '🆔',
     TaskFormatRegularExpressions: {
         priorityRegex: fieldRegex('(🔺|⏫|🔼|🔽|⏬)', ''),
+        effortRegex: fieldRegex('💪', '(high|medium|low)'),
         startDateRegex: dateFieldRegex('🛫'),
         createdDateRegex: dateFieldRegex('➕'),
         scheduledDateRegex: dateFieldRegex('(?:⏳|⌛)'),
@@ -174,6 +178,7 @@ export class DefaultTaskSerializer implements TaskSerializer {
         const {
             // NEW_TASK_FIELD_EDIT_REQUIRED
             prioritySymbols,
+            effortSymbol,
             startDateSymbol,
             createdDateSymbol,
             scheduledDateSymbol,
@@ -206,6 +211,8 @@ export class DefaultTaskSerializer implements TaskSerializer {
                 }
                 return priority;
             }
+            case TaskLayoutComponent.Effort:
+                return symbolAndStringValue(shortMode, effortSymbol, task.effort);
             case TaskLayoutComponent.StartDate:
                 return symbolAndDateValue(shortMode, startDateSymbol, task.startDate);
             case TaskLayoutComponent.CreatedDate:
@@ -305,6 +312,7 @@ export class DefaultTaskSerializer implements TaskSerializer {
         // NEW_TASK_FIELD_EDIT_REQUIRED
         const state: ParsingState = { line, matched: false };
         let priority: Priority = Priority.None;
+        let effort: string = '';
         let startDate: Moment | null = null;
         let scheduledDate: Moment | null = null;
         let dueDate: Moment | null = null;
@@ -330,6 +338,10 @@ export class DefaultTaskSerializer implements TaskSerializer {
 
             this.extractField(state, TaskFormatRegularExpressions.priorityRegex, (match) => {
                 priority = this.parsePriority(match[1]);
+            });
+
+            this.extractField(state, TaskFormatRegularExpressions.effortRegex, (match) => {
+                effort = match[1].trim();
             });
 
             this.extractDateField(state, TaskFormatRegularExpressions.doneDateRegex, (d) => (doneDate = d));
@@ -392,6 +404,7 @@ export class DefaultTaskSerializer implements TaskSerializer {
         return {
             description: state.line,
             priority,
+            effort,
             startDate,
             createdDate,
             scheduledDate,

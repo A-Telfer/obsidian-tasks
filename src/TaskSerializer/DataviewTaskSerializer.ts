@@ -69,6 +69,7 @@ export const DATAVIEW_SYMBOLS = {
         Lowest: 'priority:: lowest',
         None: '',
     },
+    effortSymbol: 'effort::',
     startDateSymbol: 'start::',
     createdDateSymbol: 'created::',
     scheduledDateSymbol: 'scheduled::',
@@ -81,6 +82,7 @@ export const DATAVIEW_SYMBOLS = {
     dependsOnSymbol: 'dependsOn::',
     TaskFormatRegularExpressions: {
         priorityRegex: toInlineFieldRegex(/priority:: *(highest|high|medium|low|lowest)/),
+        effortRegex: toInlineFieldRegex(/effort:: *(high|medium|low)/),
         startDateRegex: toInlineFieldRegex(/start:: *(\d{4}-\d{2}-\d{2})/),
         createdDateRegex: toInlineFieldRegex(/created:: *(\d{4}-\d{2}-\d{2})/),
         scheduledDateRegex: toInlineFieldRegex(/scheduled:: *(\d{4}-\d{2}-\d{2})/),

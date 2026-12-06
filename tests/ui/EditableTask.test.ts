@@ -155,60 +155,61 @@ describe('EditableTask tests', () => {
 
         expect(appliedEdits.length).toEqual(1);
         expect(appliedEdits[0]).toMatchInlineSnapshot(`
-            Task {
-              "_cancelledDate": null,
-              "_createdDate": null,
-              "_doneDate": null,
-              "_dueDate": null,
-              "_scheduledDate": null,
-              "_startDate": null,
-              "_urgency": null,
-              "blockLink": " ^dcf64c",
-              "children": [],
-              "dependsOn": [],
-              "description": "",
-              "id": "abcdef",
-              "indentation": "  ",
-              "listMarker": "-",
-              "markdownHardBreak": "",
-              "onCompletion": "",
-              "originalMarkdown": "  - [ ] Do exercises #todo #health 🆔 abcdef ⛔ 123456,abc123 🔼 🔁 every day when done 🏁 delete ➕ 2023-07-01 🛫 2023-07-02 ⏳ 2023-07-03 📅 2023-07-04 ❌ 2023-07-06 ✅ 2023-07-05 ^dcf64c",
-              "parent": null,
-              "priority": "3",
-              "recurrence": null,
-              "scheduledDateIsInferred": false,
-              "status": Status {
-                "configuration": StatusConfiguration {
-                  "availableAsCommand": true,
-                  "name": "Todo",
-                  "nextStatusSymbol": "x",
-                  "symbol": " ",
-                  "type": "TODO",
-                },
+          Task {
+            "_cancelledDate": null,
+            "_createdDate": null,
+            "_doneDate": null,
+            "_dueDate": null,
+            "_scheduledDate": null,
+            "_startDate": null,
+            "_urgency": null,
+            "blockLink": " ^dcf64c",
+            "children": [],
+            "dependsOn": [],
+            "description": "",
+            "effort": "high",
+            "id": "abcdef",
+            "indentation": "  ",
+            "listMarker": "-",
+            "markdownHardBreak": "",
+            "onCompletion": "",
+            "originalMarkdown": "  - [ ] Do exercises #todo #health 🆔 abcdef ⛔ 123456,abc123 🔼 💪 high 🔁 every day when done 🏁 delete ➕ 2023-07-01 🛫 2023-07-02 ⏳ 2023-07-03 📅 2023-07-04 ❌ 2023-07-06 ✅ 2023-07-05 ^dcf64c",
+            "parent": null,
+            "priority": "3",
+            "recurrence": null,
+            "scheduledDateIsInferred": false,
+            "status": Status {
+              "configuration": StatusConfiguration {
+                "availableAsCommand": true,
+                "name": "Todo",
+                "nextStatusSymbol": "x",
+                "symbol": " ",
+                "type": "TODO",
               },
-              "statusCharacter": " ",
-              "tags": [
-                "#todo",
-                "#health",
-              ],
-              "taskLocation": TaskLocation {
-                "_lineNumber": 17,
-                "_precedingHeader": "My Header",
-                "_sectionIndex": 3,
-                "_sectionStart": 5,
-                "_tasksFile": TasksFile {
-                  "_cachedMetadata": {},
-                  "_frontmatter": {
-                    "tags": [],
-                  },
-                  "_outlinksInBody": [],
-                  "_outlinksInProperties": [],
-                  "_path": "some/folder/fileName.md",
-                  "_tags": [],
-                  "tFile": undefined,
+            },
+            "statusCharacter": " ",
+            "tags": [
+              "#todo",
+              "#health",
+            ],
+            "taskLocation": TaskLocation {
+              "_lineNumber": 17,
+              "_precedingHeader": "My Header",
+              "_sectionIndex": 3,
+              "_sectionStart": 5,
+              "_tasksFile": TasksFile {
+                "_cachedMetadata": {},
+                "_frontmatter": {
+                  "tags": [],
                 },
+                "_outlinksInBody": [],
+                "_outlinksInProperties": [],
+                "_path": "some/folder/fileName.md",
+                "_tags": [],
+                "tFile": undefined,
               },
-            }
+            },
+          }
         `);
     });
 

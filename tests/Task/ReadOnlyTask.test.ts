@@ -109,7 +109,7 @@ describe('ReadOnlyTask field values', () => {
         // And so ReadOnlyTask needs to be reviewed, the new field added and then this test updated.
         const readOnlyTask = taskToReadOnlyTask(TaskBuilder.createFullyPopulatedTask());
         expect(readOnlyTask.originalMarkdown).toMatchInlineSnapshot(
-            '"  - [ ] Do exercises #todo #health 🆔 abcdef ⛔ 123456,abc123 🔼 🔁 every day when done 🏁 delete ➕ 2023-07-01 🛫 2023-07-02 ⏳ 2023-07-03 📅 2023-07-04 ❌ 2023-07-06 ✅ 2023-07-05 ^dcf64c"',
+            '"  - [ ] Do exercises #todo #health 🆔 abcdef ⛔ 123456,abc123 🔼 💪 high 🔁 every day when done 🏁 delete ➕ 2023-07-01 🛫 2023-07-02 ⏳ 2023-07-03 📅 2023-07-04 ❌ 2023-07-06 ✅ 2023-07-05 ^dcf64c"',
         );
     });
 });

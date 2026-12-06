@@ -94,6 +94,7 @@ function tryBuildTaskDetails(t: object): TaskDetails | null {
         // NEW_TASK_FIELD_EDIT_REQUIRED
         description: '',
         priority: Priority.None,
+        effort: '',
         startDate: null,
         createdDate: null,
         scheduledDate: null,
