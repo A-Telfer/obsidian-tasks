@@ -182,7 +182,7 @@ const taskFieldHTMLData: { [c in TaskLayoutComponent]: TaskFieldHTMLData } = {
     }),
 
     description: createFieldWithoutDataAttributes('task-description'),
-    effort: createFieldWithoutDataAttributes('task-effort'),
+    effort: new TaskFieldHTMLData('task-effort', 'taskEffort', (_component, task) => task.effort),
     recurrenceRule: createFieldWithoutDataAttributes('task-recurring'),
     onCompletion: createFieldWithoutDataAttributes('task-onCompletion'),
     dependsOn: createFieldWithoutDataAttributes('task-dependsOn'),
