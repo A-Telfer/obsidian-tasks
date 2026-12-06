@@ -8,6 +8,7 @@ import { FunctionField } from 'Query/Filter/FunctionField';
 import { HeadingField } from 'Query/Filter/HeadingField';
 import { PathField } from 'Query/Filter/PathField';
 import { PriorityField } from 'Query/Filter/PriorityField';
+import { EffortField } from 'Query/Filter/EffortField';
 import { ScheduledDateField } from 'Query/Filter/ScheduledDateField';
 import { StartDateField } from 'Query/Filter/StartDateField';
 import { HappensDateField } from 'Query/Filter/HappensDateField';
@@ -45,6 +46,7 @@ export const fieldCreators: EndsWith<BooleanField> = [
     () => new StatusField(),
     () => new RecurringField(),
     () => new PriorityField(),
+    () => new EffortField(),
     () => new HappensDateField(),
     () => new CancelledDateField(),
     () => new CreatedDateField(),

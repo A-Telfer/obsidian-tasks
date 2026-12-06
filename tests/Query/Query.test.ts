@@ -155,6 +155,9 @@ description includes \
         'due in 2021-12-27 2021-12-29',
         'due on 2021-12-27',
         'due this week',
+        'effort is above low',
+        'effort is high',
+        'effort is none',
         'exclude sub-items',
         'filename includes wibble',
         'filter by function task.due.formatAsDate().includes("2024");', // The trailing ';' prevents 'Could not interpret the following instruction as a Boolean combination'
@@ -341,6 +344,8 @@ description includes \
             'sort by done reverse',
             'sort by due',
             'sort by due reverse',
+            'sort by effort',
+            'sort by effort reverse',
             'sort by filename',
             'sort by filename reverse',
             'sort by function reverse task.description.length',
