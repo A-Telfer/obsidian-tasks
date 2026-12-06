@@ -89,6 +89,9 @@ export function makeDefaultSuggestionBuilder(
             addOnCompletionOptionSuggestions(symbols.onCompletionSymbol, maxGenericSuggestions, parameters),
         );
 
+        // add effort value suggestions if relevant
+        suggestions = suggestions.concat(addEffortOptionSuggestions(symbols.effortSymbol, parameters));
+
         // add task property suggestions ('due', 'recurrence' etc)
         suggestions = suggestions.concat(addTaskPropertySuggestions(symbols, canSaveEdits, parameters));
 
@@ -145,6 +148,7 @@ function addTaskPropertySuggestions(
     addField(genericSuggestions, line, symbols.scheduledDateSymbol, 'scheduled date');
 
     addPrioritySuggestions(genericSuggestions, symbols, parameters);
+    addField(genericSuggestions, line, symbols.effortSymbol, 'effort');
     addField(genericSuggestions, line, symbols.recurrenceSymbol, 'recurring (repeat)');
     addTaskLifecycleDateSuggestions(genericSuggestions, symbols, parameters);
 
@@ -430,6 +434,25 @@ function addOnCompletionOptionSuggestions(
         if (typedText.length < parameters.settings.autoSuggestMinMatch) return [];
 
         const genericMatches = filterGenericSuggestions(genericSuggestions, typedText, maxGenericSuggestions, true);
+        constructSuggestions(parameters, match, genericMatches, defaultExtractor, results);
+    }
+    return results;
+}
+
+/*
+ * If the cursor is located in a section that should be followed by an effort value, suggest the allowed values.
+ */
+function addEffortOptionSuggestions(symbol: string, parameters: SuggestorParameters) {
+    const genericSuggestions = ['high', 'medium', 'low'];
+
+    const results: SuggestInfo[] = [];
+    const regex = new RegExp(`(${escapeRegExp(symbol)})\\s*([a-zA-Z]*)`, 'ug');
+    const match = matchIfCursorInRegex(regex, parameters);
+    if (match && match.length >= 2) {
+        const typedText = match[2];
+        if (typedText.length < parameters.settings.autoSuggestMinMatch) return [];
+
+        const genericMatches = filterGenericSuggestions(genericSuggestions, typedText, genericSuggestions.length, true);
         constructSuggestions(parameters, match, genericMatches, defaultExtractor, results);
     }
     return results;

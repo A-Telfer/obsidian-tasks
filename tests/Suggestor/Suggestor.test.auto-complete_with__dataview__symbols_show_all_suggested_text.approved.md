@@ -8,6 +8,7 @@
 | priority:: low priority | priority:: low]  |
 | priority:: highest priority | priority:: highest]  |
 | priority:: lowest priority | priority:: lowest]  |
+| effort:: effort | effort::  |
 | repeat:: recurring (repeat) | repeat::  |
 | created:: created today (2022-07-11) | created:: 2022-07-11]  |
 | id:: id | id::  |

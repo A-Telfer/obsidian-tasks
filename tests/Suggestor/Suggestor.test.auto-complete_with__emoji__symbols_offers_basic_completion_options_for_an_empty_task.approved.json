@@ -37,6 +37,10 @@
     "appendText": "⏬ "
   },
   {
+    "displayText": "💪 effort",
+    "appendText": "💪 "
+  },
+  {
     "displayText": "🔁 recurring (repeat)",
     "appendText": "🔁 "
   },

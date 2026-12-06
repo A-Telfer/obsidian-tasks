@@ -37,6 +37,10 @@
     "insertSkip": 0
   },
   {
+    "displayText": "effort:: effort",
+    "appendText": "effort:: "
+  },
+  {
     "displayText": "repeat:: recurring (repeat)",
     "appendText": "repeat:: "
   },

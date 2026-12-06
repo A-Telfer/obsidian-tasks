@@ -9,6 +9,7 @@
 | 🔽 low priority | 🔽  |
 | 🔺 highest priority | 🔺  |
 | ⏬ lowest priority | ⏬  |
+| 💪 effort | 💪  |
 | 🔁 recurring (repeat) | 🔁  |
 | ➕ created today (2022-07-11) | ➕ 2022-07-11  |
 | 🆔 id | 🆔  |

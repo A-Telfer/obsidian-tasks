@@ -209,6 +209,7 @@ ${JSON.stringify(suggestions[0], null, 4)}
         idSymbol,
         dependsOnSymbol,
         onCompletionSymbol,
+        effortSymbol,
     } = symbols;
 
     it('offers basic completion options for an empty task', () => {
@@ -264,6 +265,16 @@ ${JSON.stringify(suggestions[0], null, 4)}
     it('offers OnCompletion completions', () => {
         const line = `- [ ] some task ${onCompletionSymbol}`;
         shouldStartWithSuggestionsEqualling(line, ['delete', 'keep']);
+    });
+
+    it('offers effort completions', () => {
+        shouldStartWithSuggestionsEqualling(`- [ ] some task ${effortSymbol}`, ['high', 'medium', 'low']);
+        shouldStartWithSuggestionsEqualling(`- [ ] some task ${effortSymbol} me`, ['medium']);
+    });
+
+    it('offers the effort field as a generic suggestion', () => {
+        const suggestions = buildSuggestionsForEndOfLine('- [ ] ');
+        expect(suggestions.map((s) => s.displayText)).toContain(`${effortSymbol} effort`);
     });
 
     it('respects the minimal match setting', () => {
