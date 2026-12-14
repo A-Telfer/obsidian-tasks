@@ -1,7 +1,7 @@
 import type { App, MarkdownPostProcessorContext, Plugin } from 'obsidian';
 import { MarkdownRenderChild } from 'obsidian';
 import { GlobalFilter } from 'Config/GlobalFilter';
-import { TaskLayoutOptions } from 'Layout/TaskLayoutOptions';
+import { newTaskLayoutOptionsForRendering } from 'Layout/TaskLayoutOptionsFromSettings';
 import { QueryLayoutOptions } from 'Layout/QueryLayoutOptions';
 import { TasksFile } from 'Scripting/TasksFile';
 import { Task } from 'Task/Task';
@@ -117,7 +117,7 @@ export class InlineRenderer {
         const taskLineRenderer = new TaskLineRenderer({
             obsidianApp: this.app,
             obsidianComponent: childComponent,
-            taskLayoutOptions: new TaskLayoutOptions(),
+            taskLayoutOptions: newTaskLayoutOptionsForRendering(),
             queryLayoutOptions: new QueryLayoutOptions(),
         });
 

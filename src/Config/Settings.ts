@@ -99,6 +99,8 @@ export interface Settings {
     autoSuggestMinMatch: number;
     autoSuggestMaxItems: number;
     provideAccessKeys: boolean;
+    /** Hide the effort field in search results and in-line tasks. Searches can still `show effort`. */
+    hideEffort: boolean;
     useFilenameAsScheduledDate: boolean;
     filenameAsScheduledDateFormat: string;
     filenameAsDateFolders: string[];
@@ -141,6 +143,7 @@ const defaultSettings: Readonly<Settings> = {
     autoSuggestMinMatch: 0,
     autoSuggestMaxItems: 20,
     provideAccessKeys: true,
+    hideEffort: false,
     useFilenameAsScheduledDate: false,
     filenameAsScheduledDateFormat: '',
     filenameAsDateFolders: [],

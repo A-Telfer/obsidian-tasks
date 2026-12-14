@@ -201,6 +201,11 @@
         "render": "[Function]"
       },
       {
+        "name": "Hide cognitive effort",
+        "desc": "Hide the effort field in search results and in tasks shown in notes. A search can still show it with 'show effort'.",
+        "render": "[Function]"
+      },
+      {
         "name": "Enable custom searches",
         "desc": "Enables '<code>filter by function</code>', '<code>sort by function</code>', and '<code>group by function</code>', which execute JavaScript in Tasks queries.",
         "render": "[Function]"

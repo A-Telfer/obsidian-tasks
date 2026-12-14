@@ -2,6 +2,7 @@ import { getSettings } from 'Config/Settings';
 import type { IQuery } from 'IQuery';
 import { QueryLayoutOptions, parseQueryShowHideOptions } from 'Layout/QueryLayoutOptions';
 import { TaskLayoutOptions, parseTaskShowHideOptions } from 'Layout/TaskLayoutOptions';
+import { newTaskLayoutOptionsForRendering } from 'Layout/TaskLayoutOptionsFromSettings';
 import { ViewLayoutOptions, parseQueryViewMode } from 'Layout/ViewLayoutOptions';
 import { errorMessageForException } from 'lib/ExceptionTools';
 import { logging } from 'lib/logging';
@@ -37,7 +38,7 @@ export class Query implements IQuery {
     private _limit: number | undefined = undefined;
     private _taskGroupLimit: number | undefined = undefined;
 
-    private readonly _taskLayoutOptions: TaskLayoutOptions = new TaskLayoutOptions();
+    private readonly _taskLayoutOptions: TaskLayoutOptions = newTaskLayoutOptionsForRendering();
     private readonly _queryLayoutOptions: QueryLayoutOptions = new QueryLayoutOptions();
     private readonly _viewLayoutOptions: ViewLayoutOptions = new ViewLayoutOptions();
     public readonly layoutStatements: Statement[] = [];

@@ -287,7 +287,11 @@
         },
         "name": "Enable custom searches"
       },
-      "heading": "Searches"
+      "heading": "Searches",
+      "hideEffort": {
+        "description": "Hide the effort field in search results and in tasks shown in notes. A search can still show it with 'show effort'.",
+        "name": "Hide cognitive effort"
+      }
     },
     "seeTheDocumentation": "See the documentation",
     "statuses": {

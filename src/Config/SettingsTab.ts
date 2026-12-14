@@ -356,6 +356,19 @@ export class SettingsTab extends PluginSettingTab {
                     }, 'https://publish.obsidian.md/tasks/Queries/Global+Query'),
                 },
                 {
+                    name: i18n.t('settings.searches.hideEffort.name'),
+                    desc: i18n.t('settings.searches.hideEffort.description'),
+                    render: (setting) => {
+                        setting.addToggle((toggle) => {
+                            toggle.setValue(getSettings().hideEffort).onChange(async (value) => {
+                                updateSettings({ hideEffort: value });
+                                await this.plugin.saveSettings();
+                                this.redrawTasks();
+                            });
+                        });
+                    },
+                },
+                {
                     name: i18n.t('settings.searches.enableCustomSearches.name'),
                     desc: SettingsTab.createFragmentWithHTML(
                         i18n.t('settings.searches.enableCustomSearches.description.line1', {
