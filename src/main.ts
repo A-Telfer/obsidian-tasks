@@ -10,6 +10,7 @@ import { initializeFile } from 'Obsidian/File';
 import { InlineRenderer } from 'Obsidian/InlineRenderer';
 import { newLivePreviewExtension } from 'Obsidian/LivePreviewExtension';
 import { QueryRenderer } from 'Renderer/QueryRenderer';
+import { HeatmapRenderer } from 'Renderer/HeatmapRenderer';
 import { getSettings, updateSettings } from 'Config/Settings';
 import { SettingsTab } from 'Config/SettingsTab';
 import { StatusRegistry } from 'Statuses/StatusRegistry';
@@ -75,6 +76,7 @@ export default class TasksPlugin extends Plugin {
 
         this.inlineRenderer = new InlineRenderer({ plugin: this, app: this.app });
         this.queryRenderer = new QueryRenderer({ plugin: this, events });
+        new HeatmapRenderer({ plugin: this, events });
 
         // Update types.json.
         this.setObsidianPropertiesTypes();
