@@ -1,0 +1,181 @@
+/*
+ * Field pills
+ *
+ * Shows effort and the date fields as pills the size of Obsidian's own #tag pill
+ * (they use the same --tag-* theme variables), in a soft green -> yellow -> coral palette.
+ * The emoji that the plugin renders are hidden; the files on disk are unchanged.
+ */
+
+body {
+    /* Soft pill tints */
+    --tf-green-1: #a8d8b9;
+    --tf-green-2: #7cc59a;
+    --tf-yellow: #f2cf6b;
+    --tf-coral-1: #f0877d;
+    --tf-coral-2: #e0605f;
+    --tf-off: rgba(128, 128, 128, 0.28); /* neutral; works in light and dark themes */
+
+    /* Deeper versions of the same, for the icons drawn on top of a tint */
+    --tf-green-deep-1: #5fb98a;
+    --tf-green-deep-2: #3fa56f;
+    --tf-yellow-deep: #e3b021;
+    --tf-coral-deep-1: #e0605f;
+    --tf-coral-deep-2: #c9464a;
+
+    /* A simple thought bubble: a cloud of circles with two small trailing dots */
+    --tf-brain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.6 0.6 23.3 23.3'%3E%3Ccircle cx='8' cy='10' r='4.5'/%3E%3Ccircle cx='13' cy='7.5' r='5'/%3E%3Ccircle cx='18' cy='10.5' r='4'/%3E%3Ccircle cx='15' cy='13' r='4'/%3E%3Ccircle cx='9' cy='13' r='4'/%3E%3Crect x='8' y='9' width='10' height='6'/%3E%3Ccircle cx='6' cy='19' r='2'/%3E%3Ccircle cx='3.5' cy='22' r='1.2'/%3E%3C/svg%3E");
+    /* The same shape grown by 0.9 on every side (a stroke); minus the shape itself, that leaves a thin outline */
+    --tf-brain-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.6 0.6 23.3 23.3' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='10' r='4.5'/%3E%3Ccircle cx='13' cy='7.5' r='5'/%3E%3Ccircle cx='18' cy='10.5' r='4'/%3E%3Ccircle cx='15' cy='13' r='4'/%3E%3Ccircle cx='9' cy='13' r='4'/%3E%3Crect x='8' y='9' width='10' height='6'/%3E%3Ccircle cx='6' cy='19' r='2'/%3E%3Ccircle cx='3.5' cy='22' r='1.2'/%3E%3C/svg%3E");
+}
+
+
+/* The shared pill box: the same as a tag, tinted by --pill. */
+@mixin tf-pill {
+    --pill: var(--tf-off);
+
+    display: inline-block;
+    font-size: var(--tag-size, 0.875em);
+    font-weight: var(--tag-weight, var(--font-medium, 500));
+    line-height: 1.1;
+    padding: var(--tag-padding-y, 0.25em) var(--tag-padding-x, 0.65em);
+    border-radius: var(--tag-radius, 2em);
+    margin: 0 2px;
+    white-space: nowrap;
+
+    color: var(--text-normal);
+    background: color-mix(in srgb, var(--pill) 35%, transparent);
+    box-shadow: inset 0 0 0 var(--tag-border-width, 1px) color-mix(in srgb, var(--pill) 70%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Effort: a green pill with a thought bubble that fills from the bottom */
+/* to show the level: low = just the trailing dots (the "stem"),        */
+/* medium = about half, high = nearly full (90%). The unfilled part is faint.        */
+/* The bubble is an inline SVG used as a mask, filled with a hard-edged */
+/* two-colour split.                                                    */
+/* ------------------------------------------------------------------ */
+
+.task-list-item .task-effort[data-task-effort] {
+    @include tf-pill;
+    --pill: var(--tf-green-2);
+    --brain: var(--tf-green-deep-2);
+    --brain-off: color-mix(in srgb, var(--tf-green-deep-2) 25%, transparent);
+    --fill: 100%;
+    /* Slightly less side padding than a tag, since the icon is the only content */
+    padding-inline: calc(var(--tag-padding-x, 0.65em) - 0.15em);
+}
+
+/* Hide the emoji and word that the plugin renders... */
+.task-list-item .task-effort[data-task-effort] > span {
+    display: none;
+}
+
+/* ...and draw the bubble, a little bigger than the text without making the pill taller. */
+.task-list-item .task-effort[data-task-effort]::before {
+    content: '';
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    margin: -0.3em 0;
+    vertical-align: 0.05em;
+    background: linear-gradient(to top, var(--brain) var(--fill), var(--brain-off) var(--fill));
+    -webkit-mask: var(--tf-brain) center / contain no-repeat;
+    mask: var(--tf-brain) center / contain no-repeat;
+}
+
+/* The thin outline: a second copy of the bubble, laid exactly over the first, showing only the ring
+   just outside the bubble's edge (the grown shape minus the shape itself). Both are drawn in a viewBox
+   with room for the ring, so the icon is no bigger than without it. */
+.task-list-item .task-effort[data-task-effort]::after {
+    content: '';
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    margin: -0.3em 0 -0.3em -1.2em;
+    vertical-align: 0.05em;
+    background: var(--brain);
+    -webkit-mask:
+        var(--tf-brain-ring) center / contain no-repeat,
+        var(--tf-brain) center / contain no-repeat;
+    -webkit-mask-composite: source-out;
+    mask:
+        var(--tf-brain-ring) center / contain no-repeat,
+        var(--tf-brain) center / contain no-repeat;
+    mask-composite: subtract;
+}
+
+/* The trailing dots are the bottom 28% of the icon; the cloud is the rest. */
+.task-list-item .task-effort[data-task-effort='low'] {
+    --fill: 28%;
+}
+.task-list-item .task-effort[data-task-effort='medium'] {
+    --fill: 55%;
+}
+.task-list-item .task-effort[data-task-effort='high'] {
+    --fill: 90%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Dates: a pill with a short label and the date, e.g. "start 2026-12-10". */
+/* The due date keeps its calendar emoji instead of a label.            */
+/* The leading emoji is hidden with ::first-letter, which needs the     */
+/* inner span to be a block container (inline-block).                   */
+/* The due date is tinted by how overdue it is; the others are neutral. */
+/* ------------------------------------------------------------------ */
+
+.task-list-item .task-created,
+.task-list-item .task-start,
+.task-list-item .task-scheduled,
+.task-list-item .task-due,
+.task-list-item .task-done,
+.task-list-item .task-cancelled {
+    @include tf-pill;
+}
+
+.task-list-item .task-created > span,
+.task-list-item .task-start > span,
+.task-list-item .task-scheduled > span,
+.task-list-item .task-done > span,
+.task-list-item .task-cancelled > span {
+    display: inline-block;
+}
+
+.task-list-item .task-created > span::first-letter,
+.task-list-item .task-start > span::first-letter,
+.task-list-item .task-scheduled > span::first-letter,
+.task-list-item .task-done > span::first-letter,
+.task-list-item .task-cancelled > span::first-letter {
+    font-size: 0;
+}
+
+.task-list-item .task-created::before,
+.task-list-item .task-start::before,
+.task-list-item .task-scheduled::before,
+.task-list-item .task-done::before,
+.task-list-item .task-cancelled::before {
+    color: var(--text-muted);
+    margin-right: -0.05em; /* the space that followed the emoji is still there */
+}
+
+.task-list-item .task-created::before {
+    content: 'created';
+}
+.task-list-item .task-start::before {
+    content: 'start';
+}
+.task-list-item .task-scheduled::before {
+    content: 'scheduled';
+}
+.task-list-item .task-done::before {
+    content: 'done';
+}
+.task-list-item .task-cancelled::before {
+    content: 'cancelled';
+}
+
+.task-list-item .task-due[data-task-due^='past-'] {
+    --pill: var(--tf-coral-1);
+}
+.task-list-item .task-due[data-task-due='today'] {
+    --pill: var(--tf-yellow);
+}
